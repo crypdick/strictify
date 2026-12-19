@@ -7,14 +7,12 @@ enforces these contracts when existing tools cannot.
 
 ## Install the checker
 
-[architecture-boundaries](https://github.com/crypdick/architecture-boundaries) is a
-private repository, so the target checkout and its CI need GitHub read access to
-it. Without that access, use another checker or a documented invariant. Add the
+Add the [architecture-boundaries](https://github.com/crypdick/architecture-boundaries)
 hook to `prek.toml`, pinned to the latest release tag:
 
 ```toml
 [[repos]]
-repo = "ssh://git@github.com/crypdick/architecture-boundaries"
+repo = "https://github.com/crypdick/architecture-boundaries"
 rev = "v2.0.0"
 hooks = [{id = "architecture-boundaries"}]
 ```
