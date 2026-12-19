@@ -69,8 +69,9 @@ the corresponding tools.
     duplicating it; update the map when architecture changes.
 15. **Architecture boundary enforcement:** Follow
     [boundary contracts](references/architecture-boundaries.md). Prefer existing
-    enforcement; otherwise use the [bundled toolkit](references/architecture-toolkit.md)
-    and [starter policy](assets/architecture.toml). Small projects may need only
+    enforcement; otherwise pin the
+    [architecture-boundaries hook](references/architecture-boundaries.md#install-the-checker)
+    and start from its example policy. Small projects may need only
     a documented invariant. Do not impose layers or expand into an unapproved migration.
 16. **Quality grades:** Use `docs/QUALITY.md` to identify module/domain quality
     gaps and maintenance priorities. Prefer existing tool reports over duplicate
@@ -135,9 +136,9 @@ including namespace packages; verify a forbidden import fails under the installe
 Timeless-comment vocabulary such as `fallback` and `compatible` requires advisory
 judgment, not a blocking word ban.
 
-Copy `scripts/architecture/` as a complete package, including `LICENSE`, following
-its guide. Run its public `api` module over configured roots; use reviewed policy
-and baseline exceptions, never line suppressions.
+Architecture checks are not copied: pin the
+[architecture-boundaries hook](references/architecture-boundaries.md#install-the-checker).
+Use reviewed policy and baseline exceptions, never line suppressions.
 
 - Copy `assets/agents.red-green-tdd.md` to `.claude/`.
 - Use [coding-conventions](../coding-conventions/SKILL.md) to establish or update

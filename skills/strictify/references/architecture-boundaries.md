@@ -2,8 +2,27 @@
 
 Use category 15 for repos with meaningful package boundaries and external
 consumers. Derive roles and APIs from actual responsibilities. Small programs may
-need only a documented import invariant. The [bundled toolkit](architecture-toolkit.md)
-provides a checker when existing tools cannot enforce these contracts.
+need only a documented import invariant. The `architecture-boundaries` checker
+enforces these contracts when existing tools cannot.
+
+## Install the checker
+
+[architecture-boundaries](https://github.com/crypdick/architecture-boundaries) is a
+private repository, so the target checkout and its CI need GitHub read access to
+it. Without that access, use another checker or a documented invariant. Add the
+hook to `prek.toml`, pinned to the latest release tag:
+
+```toml
+[[repos]]
+repo = "ssh://git@github.com/crypdick/architecture-boundaries"
+rev = "v2.0.0"
+hooks = [{id = "architecture-boundaries"}]
+```
+
+The hook runs whole-tree and ignores filenames. Start `architecture.toml` from the
+repository's `examples/architecture.toml`; don't create layers to fit the example.
+Its README owns the policy schema, baseline format, and AST limitations. Never
+copy the checker's source into the target repo.
 
 ## Choose one executable policy
 
@@ -11,7 +30,7 @@ Read architecture docs, agent instructions, checks, and exceptions. Trace caller
 through public APIs to dependencies. Label arrows `A imports B`; execution order
 is not import direction.
 
-Prefer existing enforcement or the bundled toolkit over a new checker.
+Prefer existing enforcement or the pinned checker over writing a new one.
 Assign each invariant to one checker. Keep ownership and dependency rules in its native config
 (or `architecture.toml` for custom policy), linked from the architecture map and
 agent instructions. Do not duplicate allowlists.
