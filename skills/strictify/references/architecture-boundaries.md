@@ -13,7 +13,7 @@ hook to `prek.toml`, pinned to the latest release tag:
 ```toml
 [[repos]]
 repo = "https://github.com/crypdick/architecture-boundaries"
-rev = "v2.0.0"
+rev = "v2.1.0"
 hooks = [{id = "architecture-boundaries"}]
 ```
 

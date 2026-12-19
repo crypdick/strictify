@@ -32,7 +32,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/crypdick/architecture-boundaries"
-rev = "v2.0.0"
+rev = "v2.1.0"
 hooks = [{id = "architecture-boundaries"}]
 
 # Ruff and mypy run from prek-managed Python environments. Ruff also checks the
