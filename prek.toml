@@ -30,6 +30,12 @@ hooks = [
     {id = "check-shebang-scripts-are-executable"},
 ]
 
+# Private repository: the checkout needs GitHub SSH read access.
+[[repos]]
+repo = "ssh://git@github.com/crypdick/architecture-boundaries"
+rev = "v2.0.0"
+hooks = [{id = "architecture-boundaries"}]
+
 # Ruff and mypy run from prek-managed Python environments. Ruff also checks the
 # regression tests; mypy covers the hook payloads and repository checks.
 [[repos]]
@@ -38,7 +44,6 @@ hooks = [
     {id = "ruff-check", name = "Ruff check", entry = "ruff check --config ruff.toml --fix --quiet", language = "python", additional_dependencies = ["ruff==0.15.20"], files = "^(skills/strictify/scripts|tests|tools)/", types = ["python"]},
     {id = "ruff-format", name = "Ruff format", entry = "ruff format --config ruff.toml --quiet", language = "python", additional_dependencies = ["ruff==0.15.20"], files = "^(skills/strictify/scripts|tests|tools)/", types = ["python"]},
     {id = "mypy", name = "mypy", entry = "mypy --config-file mypy.ini", language = "python", additional_dependencies = ["mypy==1.17.0"], files = "^(skills/strictify/scripts|tools)/", types = ["python"]},
-    {id = "check-architecture", name = "Check architecture boundaries", entry = "python -m skills.strictify.scripts.architecture.api", language = "python", pass_filenames = false, always_run = true},
     {id = "unit-tests", name = "Hook script unit tests", entry = "python -m unittest discover -s tests", language = "python", additional_dependencies = ["ruff==0.15.20", "mypy==1.17.0"], pass_filenames = false, always_run = true},
     {id = "check-plugin-manifests", name = "Check plugin manifest identity", entry = "python tools/prepare_plugin_release.py --check", language = "python", pass_filenames = false, always_run = true},
 ]

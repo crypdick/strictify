@@ -16,9 +16,8 @@ application code, omit the private-import hook rather than inventing a package.
 ## Complete template
 
 Include marked conditional blocks only when applicable. For architecture checks,
-follow [boundary contracts](architecture-boundaries.md) and, if using the bundled
-checker, its [installation guide](architecture-toolkit.md). Place the installed
-command before pytest with `pass_filenames = false` and `always_run = true`.
+follow [boundary contracts](architecture-boundaries.md), which include the pinned
+hook for the `architecture-boundaries` checker. Place it before pytest.
 
 ```toml
 minimum_prek_version = "0.3.2"

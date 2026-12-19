@@ -34,11 +34,9 @@ invokes the skill.
 
 - `SKILL.md`: categories and the analyze/propose/apply workflow.
 - `references/`: tool configs, Beartype integration, conditional releases,
-  architecture contracts, and toolkit setup/schema.
-- `scripts/`: four standalone hooks plus the `architecture/` package. Its public
-  `api.py` exposes the CLI/API; implementation modules remain private.
-- `assets/`: starter architecture policy and behavior-testing directive. The directive goes
-  in `.claude/`.
+  and architecture contracts.
+- `scripts/`: four standalone hooks.
+- `assets/`: behavior-testing directive, which goes in `.claude/`.
 - [Advisory migration](skills/strictify/references/advisory-migration.md) owns
   replacement of Hookify reminders and the limits of i-insist integration.
 
@@ -55,8 +53,8 @@ The documented boundary parser is exercised by `tests/test_shipped_policy.py`.
 
 - The plugin has no application runtime or install dependencies. Agents copy
   assets into target repos, where the configured tools enforce policy.
-- The four single-file hooks remain standalone and stdlib-only. Copy the toolkit
-  as a complete directory, including its MIT license.
+- The four single-file hooks remain standalone and stdlib-only. The architecture
+  checker is a pinned external hook, never copied source.
 - Hooks accept filenames, emit a file/line location, message, and remediation, and
   exit nonzero on violations. Exemptions use `# allow: {hook-name}` on the relevant
   line, or in the first five lines for file length. Ruff reports syntax and
@@ -67,28 +65,26 @@ The documented boundary parser is exercised by `tests/test_shipped_policy.py`.
 
 ## Repository boundary enforcement
 
-[architecture.toml](architecture.toml) uses the shipped
-[toolkit CLI](skills/strictify/scripts/architecture/api.py) as the sole architecture
-checker. It owns registration, exact public modules, and dependency directions.
+[architecture.toml](architecture.toml) is checked by the pinned
+[architecture-boundaries](https://github.com/crypdick/architecture-boundaries)
+hook, the sole architecture checker. The policy owns registration, exact public
+modules, and dependency directions.
 
-Hooks and repository tools are exact single-module units. The toolkit is one
-package exposing only `api`; tests form a separate unit. This repo needs no
-application layers, composition roots, inbound budgets, or debt baseline.
+Hooks and repository tools are exact single-module units; tests form a separate
+unit. This repo needs no application layers, composition roots, inbound budgets,
+or debt baseline.
 
 All scanned sources are stdlib-only. Exact standalone declarations also prohibit
 first-party imports for independent scripts and designated test harnesses. The
 loader exception permits the public-hook harness only; unused exceptions fail.
-Tests exercise single-file hooks with isolated import paths and the complete
-copied toolkit through its public CLI in fixture repos.
+Tests exercise single-file hooks with isolated import paths.
 
 Git supplies tracked and non-ignored untracked Python files across the repository
-root. Unowned modules, source symlinks, and stale declarations fail. Git commands
-clear inherited `GIT_*` context so fixture and `--root` scans use the intended repo.
-The [toolkit guide](skills/strictify/references/architecture-toolkit.md) owns the
+root. Unowned modules, source symlinks, and stale declarations fail. The checker's
+[README](https://github.com/crypdick/architecture-boundaries#readme) owns the
 schema, installation, baseline format, and AST limitations.
 
-`prek.toml` invokes `python -m skills.strictify.scripts.architecture.api` over the
-whole tree. CI runs the same hook suite. Use `uvx prek install` locally and
+`prek.toml` runs the pinned hook over the whole tree. CI runs the same hook suite. Use `uvx prek install` locally and
 `uvx prek run --all-files` to verify. Checks require Python 3.11+ and Git.
 
 ## Non-goals
