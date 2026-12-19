@@ -30,9 +30,8 @@ hooks = [
     {id = "check-shebang-scripts-are-executable"},
 ]
 
-# Private repository: the checkout needs GitHub SSH read access.
 [[repos]]
-repo = "ssh://git@github.com/crypdick/architecture-boundaries"
+repo = "https://github.com/crypdick/architecture-boundaries"
 rev = "v2.0.0"
 hooks = [{id = "architecture-boundaries"}]
 
