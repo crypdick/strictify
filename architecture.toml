@@ -1,4 +1,4 @@
-version = 7
+version = 8
 # Same checker strictify installs in target repositories, with no application layers.
 source_roots = [{ path = ".", module = "" }]
 stdlib_only = true
@@ -29,40 +29,40 @@ allowed_dependencies = []
 name = "exception_hook"
 root = "skills.strictify.scripts.check_exception_handling"
 role = "hook"
-public_modules = []
+public = false
 include_descendants = false
 
 [[packages]]
 name = "file_length_hook"
 root = "skills.strictify.scripts.check_file_length"
 role = "hook"
-public_modules = []
+public = false
 include_descendants = false
 
 [[packages]]
 name = "private_test_hook"
 root = "skills.strictify.scripts.check_private_test_imports"
 role = "hook"
-public_modules = []
+public = false
 include_descendants = false
 
 [[packages]]
 name = "timeless_hook"
 root = "skills.strictify.scripts.check_timeless_comments"
 role = "hook"
-public_modules = []
+public = false
 include_descendants = false
 
 [[packages]]
 name = "plugin_release"
 root = "tools.prepare_plugin_release"
 role = "tool"
-public_modules = []
+public = false
 include_descendants = false
 
 [[packages]]
 name = "tests"
 root = "tests"
 role = "test"
-public_modules = []
+public = false
 include_descendants = true
