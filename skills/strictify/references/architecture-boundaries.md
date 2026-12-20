@@ -13,7 +13,7 @@ hook to `prek.toml`, pinned to the latest release tag:
 ```toml
 [[repos]]
 repo = "https://github.com/crypdick/architecture-boundaries"
-rev = "v4.0.0"
+rev = "v5.0.0"
 hooks = [{id = "architecture-boundaries"}]
 ```
 
@@ -21,6 +21,11 @@ The hook runs whole-tree and ignores filenames. Start `architecture.toml` from t
 repository's `examples/architecture.toml`; don't create layers to fit the example.
 Its README owns the policy schema, baseline format, and AST limitations. Never
 copy the checker's source into the target repo.
+
+The checker compares the policy and baseline with Git history and fails when
+either loosens, so CI must check out full history (`fetch-depth: 0` in GitHub
+Actions). `version` in both files equals the checker's major version; a major
+upgrade is the one commit in which debt may be re-recorded.
 
 ## Choose one executable policy
 
@@ -56,9 +61,9 @@ Every cross-package import must satisfy both:
 - **Visibility:** The target is an exact public module of its owner.
 - **Direction:** The importer's role/package may depend on the target's role/package.
 
-Internal imports stay within one owner. Same-role packages need explicit permission
-to import peers. Reject unknown roles and cycles between distinct roles. Check
-package cycles separately if peers must also form an acyclic graph.
+Internal imports stay within one owner. Same-role packages may not import each
+other. Reject unknown roles, cycles between roles, and import cycles between
+packages.
 
 Name composition roots exactly. Document which gates they bypass for assembly of
 private implementations; do not exempt sibling modules or whole applications.

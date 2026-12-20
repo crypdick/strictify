@@ -1,8 +1,8 @@
-version = 2
+version = 5
 # Same checker strictify installs in target repositories, with no application layers.
 source_roots = [{ path = ".", module = "" }]
 stdlib_only = true
-check_package_cycles = true
+api_max_exports = 20
 standalone_modules = [
   "skills.strictify.scripts.check_exception_handling",
   "skills.strictify.scripts.check_file_length",
