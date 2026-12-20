@@ -1,4 +1,4 @@
-version = 6
+version = 7
 # Same checker strictify installs in target repositories, with no application layers.
 source_roots = [{ path = ".", module = "" }]
 stdlib_only = true
